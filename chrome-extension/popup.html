@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scribd PDF Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">Scribd to PDF</span>
+          <span class="logo-subtitle">Browser Extension</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Input Section -->
+      <div id="input-section" class="section">
+        <label class="label" for="scribd-url">Scribd Document URL</label>
+        <input 
+          type="url" 
+          id="scribd-url" 
+          class="input" 
+          placeholder="https://www.scribd.com/document/123456789/Document-Title"
+          autocomplete="off"
+        >
+        <div id="url-error" class="error hidden">Please enter a valid Scribd document URL</div>
+        
+        <div class="options">
+          <div class="option-group">
+            <label class="option-label">
+              <input type="checkbox" id="headless-mode" checked>
+              <span class="checkmark"></span>
+              Headless mode (faster)
+            </label>
+          </div>
+          <div class="option-group">
+            <label class="option-label">Scroll delay (seconds)</label>
+            <input type="number" id="scroll-delay" class="input-small" value="0.15" step="0.05" min="0.05" max="2">
+          </div>
+          <div class="option-group">
+            <label class="option-label">Render settle timeout (seconds)</label>
+            <input type="number" id="render-timeout" class="input-small" value="30" step="5" min="10" max="300">
+          </div>
+        </div>
+
+        <button id="download-btn" class="btn btn-primary">
+          <span class="btn-text">Download as PDF</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Progress Section -->
+      <div id="progress-section" class="section hidden">
+        <div class="progress-header">
+          <div class="status-icon" id="status-icon">
+            <div class="spinner"></div>
+          </div>
+          <div class="status-text">
+            <div id="status-title" class="status-title">Initializing...</div>
+            <div id="status-detail" class="status-detail">Preparing document</div>
+          </div>
+        </div>
+
+        <div class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+        </div>
+
+        <div id="progress-log" class="progress-log"></div>
+
+        <button id="cancel-btn" class="btn btn-secondary">Cancel</button>
+      </div>
+
+      <!-- Success Section -->
+      <div id="success-section" class="section hidden">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="success-title">Download Complete!</div>
+        <div id="success-filename" class="success-filename"></div>
+        <button id="new-download-btn" class="btn btn-primary">Download Another</button>
+      </div>
+
+      <!-- Error Section -->
+      <div id="error-section" class="section hidden">
+        <div class="error-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <div id="error-title" class="error-title">Download Failed</div>
+        <div id="error-message" class="error-message"></div>
+        <button id="retry-btn" class="btn btn-primary">Try Again</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-text">Uses Chrome DevTools Protocol for high-quality PDFs</div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
