@@ -47,7 +47,7 @@ function isValidScribdUrl(url) {
 }
 
 /**
- * Convert Scribd URL to embed URL (ported from Python)
+ * Convert Scribd URL to embed URL
  */
 function convertScribdLink(url) {
   const match = url.match(/https?:\/\/www\.scribd\.com\/(?:document|doc)\/(\d+)/);
@@ -56,7 +56,7 @@ function convertScribdLink(url) {
 }
 
 /**
- * Get filename from URL (ported from Python)
+ * Get filename from URL
  */
 function getFilenameFromUrl(url) {
   try {
